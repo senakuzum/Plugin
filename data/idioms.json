@@ -1,0 +1,1146 @@
+[
+  {
+    "id": "break-the-ice",
+    "expression": "Break the ice",
+    "pronunciation": "/breɪk ði aɪs/",
+    "definition": "To do or say something to make people feel more relaxed and comfortable in a social situation.",
+    "turkishMeaning": "Ortamı yumuşatmak, ilk adımı atıp gerginliği azaltmak",
+    "example": "She told a funny story to break the ice at the meeting.",
+    "exampleTranslation": "Toplantıdaki gerginliği azaltmak için komik bir hikâye anlattı.",
+    "level": "B1",
+    "category": "communication",
+    "illustration": "ice-break",
+    "quiz": {
+      "options": [
+        "To make people feel comfortable and start a conversation",
+        "To end a friendship abruptly",
+        "To avoid talking to strangers",
+        "To make someone feel angry"
+      ],
+      "correctIndex": 0,
+      "explanation": "\"Break the ice\" means easing initial awkwardness so people can talk comfortably."
+    }
+  },
+  {
+    "id": "bite-the-bullet",
+    "expression": "Bite the bullet",
+    "pronunciation": "/baɪt ðə ˈbʊl.ɪt/",
+    "definition": "To force yourself to do something difficult or unpleasant that you have been avoiding.",
+    "turkishMeaning": "Dişini sıkıp zor ama kaçınılmaz bir işi yapmak",
+    "example": "I finally decided to bite the bullet and schedule my dental checkup.",
+    "exampleTranslation": "Sonunda dişimi sıkıp diş kontrolü randevumu almaya karar verdim.",
+    "level": "B2",
+    "category": "emotions-mindset",
+    "illustration": "mountain",
+    "quiz": {
+      "options": [
+        "To face a difficult task with courage and get it done",
+        "To speak impulsively without thinking",
+        "To give up on a long-term goal",
+        "To celebrate a sudden victory"
+      ],
+      "correctIndex": 0,
+      "explanation": "It refers to accepting an unavoidable, unpleasant situation bravely."
+    }
+  },
+  {
+    "id": "on-the-same-page",
+    "expression": "On the same page",
+    "pronunciation": "/ɒn ðə seɪm peɪdʒ/",
+    "definition": "Having a shared understanding or agreement about a plan or situation.",
+    "turkishMeaning": "Aynı fikirde olmak, aynı noktada buluşmak",
+    "example": "Before we launch the campaign, let us make sure everyone is on the same page.",
+    "exampleTranslation": "Kampanyayı başlatmadan önce herkesin aynı fikirde olduğundan emin olalım.",
+    "level": "B1",
+    "category": "work-business",
+    "illustration": "bridge",
+    "quiz": {
+      "options": [
+        "Sharing the same understanding or agreement",
+        "Reading the exact same novel for leisure",
+        "Working in the same physical office",
+        "Repeating someone else's words"
+      ],
+      "correctIndex": 0,
+      "explanation": "Being \"on the same page\" means all people involved agree and understand the plan."
+    }
+  },
+  {
+    "id": "under-the-weather",
+    "expression": "Under the weather",
+    "pronunciation": "/ˈʌn.dər ðə ˈweð.ər/",
+    "definition": "Feeling slightly ill, tired, or not in your usual good health.",
+    "turkishMeaning": "Hafif kırgın, keyifsiz veya biraz hasta hissetmek",
+    "example": "I am feeling a little under the weather today, so I will stay home and rest.",
+    "exampleTranslation": "Bugün kendimi biraz kırgın hissediyorum, bu yüzden evde kalıp dinleneceğim.",
+    "level": "B1",
+    "category": "daily-life",
+    "illustration": "weather-cloud",
+    "quiz": {
+      "options": [
+        "Feeling slightly sick or low on energy",
+        "Walking outside without an umbrella",
+        "Complaining about cold winter temperatures",
+        "Canceling a trip due to rain"
+      ],
+      "correctIndex": 0,
+      "explanation": "\"Under the weather\" is a gentle, everyday way to say you feel slightly unwell."
+    }
+  },
+  {
+    "id": "hit-the-nail-on-the-head",
+    "expression": "Hit the nail on the head",
+    "pronunciation": "/hɪt ðə neɪl ɒn ðə hed/",
+    "definition": "To describe exactly what is causing a situation or problem.",
+    "turkishMeaning": "Tam isabet ettirmek, meseleyi tam yerinden yakalamak",
+    "example": "You hit the nail on the head—our onboarding flow is indeed too long.",
+    "exampleTranslation": "Tam isabet ettirdin; başlangıç akışımız gerçekten de fazla uzun.",
+    "level": "B2",
+    "category": "communication",
+    "illustration": "compass",
+    "quiz": {
+      "options": [
+        "To be completely accurate about the core issue",
+        "To make a careless mistake during repairs",
+        "To criticize someone unfairly",
+        "To finish a project ahead of schedule"
+      ],
+      "correctIndex": 0,
+      "explanation": "It means pinpointing the exact truth or root cause of something."
+    }
+  },
+  {
+    "id": "call-it-a-day",
+    "expression": "Call it a day",
+    "pronunciation": "/kɔːl ɪt ə deɪ/",
+    "definition": "To decide to stop working on something for the rest of the day.",
+    "turkishMeaning": "Bugünlük bu kadar yeter deyip işi bırakmak",
+    "example": "We have reviewed twenty applications already—let us call it a day.",
+    "exampleTranslation": "Şimdiden yirmi başvuruyu inceledik; bugünlük bu kadar yeter diyelim.",
+    "level": "B1",
+    "category": "work-business",
+    "illustration": "hourglass",
+    "quiz": {
+      "options": [
+        "To stop working for the rest of the day",
+        "To schedule an urgent morning meeting",
+        "To work late into the night",
+        "To start a brand-new routine"
+      ],
+      "correctIndex": 0,
+      "explanation": "People say \"call it a day\" when enough work has been done for now."
+    }
+  },
+  {
+    "id": "a-piece-of-cake",
+    "expression": "A piece of cake",
+    "pronunciation": "/ə piːs əv keɪk/",
+    "definition": "Something that is very easy to do or accomplish.",
+    "turkishMeaning": "Çocuk oyuncağı, çok kolay bir iş",
+    "example": "After practicing for two weeks, the driving test felt like a piece of cake.",
+    "exampleTranslation": "İki hafta pratik yaptıktan sonra ehliyet sınavı çocuk oyuncağı gibi geldi.",
+    "level": "B1",
+    "category": "daily-life",
+    "illustration": "feather",
+    "quiz": {
+      "options": [
+        "Something remarkably easy to do",
+        "A small reward after hard work",
+        "A complicated recipe to follow",
+        "A brief afternoon break"
+      ],
+      "correctIndex": 0,
+      "explanation": "\"A piece of cake\" describes any task that requires very little effort."
+    }
+  },
+  {
+    "id": "once-in-a-blue-moon",
+    "expression": "Once in a blue moon",
+    "pronunciation": "/wʌns ɪn ə bluː muːn/",
+    "definition": "Happening very rarely or almost never.",
+    "turkishMeaning": "Kırk yılda bir, çok nadir",
+    "example": "My brother lives abroad, so we only see each other once in a blue moon.",
+    "exampleTranslation": "Kardeşim yurt dışında yaşıyor, bu yüzden birbirimizi kırk yılda bir görüyoruz.",
+    "level": "B1",
+    "category": "daily-life",
+    "illustration": "hourglass",
+    "quiz": {
+      "options": [
+        "Very rarely",
+        "Every single weekend",
+        "Only during the winter",
+        "Without any warning"
+      ],
+      "correctIndex": 0,
+      "explanation": "A blue moon is an uncommon astronomical event, so the idiom means very rarely."
+    }
+  },
+  {
+    "id": "burn-the-midnight-oil",
+    "expression": "Burn the midnight oil",
+    "pronunciation": "/bɜːrn ðə ˈmɪd.naɪt ɔɪl/",
+    "definition": "To work or study late into the night.",
+    "turkishMeaning": "Gece geç saatlere kadar çalışmak, sabahlamak",
+    "example": "She had to burn the midnight oil to finish her thesis before the deadline.",
+    "exampleTranslation": "Teslim tarihinden önce tezini bitirmek için gece geç saatlere kadar çalışmak zorunda kaldı.",
+    "level": "B2",
+    "category": "work-business",
+    "illustration": "flame",
+    "quiz": {
+      "options": [
+        "To stay up late working or studying",
+        "To waste money on unnecessary things",
+        "To wake up very early for exercise",
+        "To take a long afternoon nap"
+      ],
+      "correctIndex": 0,
+      "explanation": "Before electricity, working at night meant keeping an oil lamp lit past midnight."
+    }
+  },
+  {
+    "id": "cost-an-arm-and-a-leg",
+    "expression": "Cost an arm and a leg",
+    "pronunciation": "/kɒst ən ɑːrm ənd ə leɡ/",
+    "definition": "To be extremely expensive.",
+    "turkishMeaning": "Ateş pahası olmak, çok pahalıya mal olmak",
+    "example": "Renting an apartment near the city center can cost an arm and a leg.",
+    "exampleTranslation": "Şehir merkezine yakın bir daire kiralamak ateş pahası olabiliyor.",
+    "level": "B1",
+    "category": "daily-life",
+    "illustration": "scales",
+    "quiz": {
+      "options": [
+        "To be very expensive",
+        "To require physical strength",
+        "To be completely free of charge",
+        "To take several months to build"
+      ],
+      "correctIndex": 0,
+      "explanation": "Used informally when something feels unreasonably pricey."
+    }
+  },
+  {
+    "id": "let-the-cat-out-of-the-bag",
+    "expression": "Let the cat out of the bag",
+    "pronunciation": "/let ðə kæt aʊt əv ðə bæɡ/",
+    "definition": "To accidentally reveal a secret or surprise.",
+    "turkishMeaning": "Ağzından baklayı çıkarmak, sırrı istemeden açık etmek",
+    "example": "Nobody knew about the farewell party until Sam let the cat out of the bag.",
+    "exampleTranslation": "Sam ağzından kaçırana kadar veda partisinden kimsenin haberi yoktu.",
+    "level": "B2",
+    "category": "communication",
+    "illustration": "puzzle",
+    "quiz": {
+      "options": [
+        "To reveal a secret, often by mistake",
+        "To adopt a pet without asking",
+        "To keep a promise strictly",
+        "To leave a room quietly"
+      ],
+      "correctIndex": 0,
+      "explanation": "It means disclosing confidential or surprise information prematurely."
+    }
+  },
+  {
+    "id": "hit-the-ground-running",
+    "expression": "Hit the ground running",
+    "pronunciation": "/hɪt ðə ɡraʊnd ˈrʌn.ɪŋ/",
+    "definition": "To begin a new project or role with immediate energy and effectiveness.",
+    "turkishMeaning": "Yeni bir işe vakit kaybetmeden hızlı ve hazır başlamak",
+    "example": "With clear documentation, the new engineer was able to hit the ground running.",
+    "exampleTranslation": "Net dokümantasyon sayesinde yeni mühendis işe hemen hızlıca adapte oldu.",
+    "level": "B2",
+    "category": "work-business",
+    "illustration": "flame",
+    "quiz": {
+      "options": [
+        "To start something energetically and make fast progress",
+        "To postpone a difficult task",
+        "To stumble during a presentation",
+        "To resign from a new position"
+      ],
+      "correctIndex": 0,
+      "explanation": "It describes starting immediately at full speed without a slow warm-up."
+    }
+  },
+  {
+    "id": "cut-corners",
+    "expression": "Cut corners",
+    "pronunciation": "/kʌt ˈkɔːr.nərz/",
+    "definition": "To do something in the easiest or cheapest way by skipping important steps, often reducing quality.",
+    "turkishMeaning": "İşin kolayına kaçıp kaliteden ödün vermek, baştan savmak",
+    "example": "If we cut corners on testing, users will run into bugs on day one.",
+    "exampleTranslation": "Test aşamasında işin kolayına kaçarsak kullanıcılar ilk günden hatalarla karşılaşır.",
+    "level": "B2",
+    "category": "work-business",
+    "illustration": "scales",
+    "quiz": {
+      "options": [
+        "To skip essential steps to save time or money",
+        "To take a scenic route home",
+        "To polish a design carefully",
+        "To negotiate a fair discount"
+      ],
+      "correctIndex": 0,
+      "explanation": "\"Cutting corners\" implies sacrificing thoroughness or quality for speed."
+    }
+  },
+  {
+    "id": "see-eye-to-eye",
+    "expression": "See eye to eye",
+    "pronunciation": "/siː aɪ tuː aɪ/",
+    "definition": "To agree fully with someone or share the same perspective.",
+    "turkishMeaning": "Aynı görüşte olmak, fikir birliğine varmak",
+    "example": "We do not always see eye to eye on design choices, but we respect each other.",
+    "exampleTranslation": "Tasarım tercihlerinde her zaman aynı görüşte olmuyoruz ama birbirimize saygı duyuyoruz.",
+    "level": "B2",
+    "category": "communication",
+    "illustration": "bridge",
+    "quiz": {
+      "options": [
+        "To agree with someone's point of view",
+        "To stare at someone across a room",
+        "To avoid discussing a sensitive topic",
+        "To compete for the same promotion"
+      ],
+      "correctIndex": 0,
+      "explanation": "Often used in negative sentences (\"don't see eye to eye\") to politely express disagreement."
+    }
+  },
+  {
+    "id": "get-out-of-hand",
+    "expression": "Get out of hand",
+    "pronunciation": "/ɡet aʊt əv hænd/",
+    "definition": "To become difficult or impossible to control.",
+    "turkishMeaning": "Kontrolden çıkmak, çığırından çıkmak",
+    "example": "What started as a friendly debate quickly got out of hand.",
+    "exampleTranslation": "Dostça bir tartışma olarak başlayan şey kısa sürede kontrolden çıktı.",
+    "level": "B2",
+    "category": "emotions-mindset",
+    "illustration": "weather-cloud",
+    "quiz": {
+      "options": [
+        "To become chaotic or uncontrollable",
+        "To drop something by accident",
+        "To finish a task effortlessly",
+        "To hand over responsibility"
+      ],
+      "correctIndex": 0,
+      "explanation": "When a situation \"gets out of hand\", nobody can manage it anymore."
+    }
+  },
+  {
+    "id": "miss-the-boat",
+    "expression": "Miss the boat",
+    "pronunciation": "/mɪs ðə bəʊt/",
+    "definition": "To be too late to take advantage of an opportunity.",
+    "turkishMeaning": "Fırsatı kaçırmak, treni kaçırmak",
+    "example": "Tickets sold out in ten minutes, so we missed the boat on early-bird pricing.",
+    "exampleTranslation": "Biletler on dakikada tükendiği için erken kayıt indirimini kaçırdık.",
+    "level": "B1",
+    "category": "daily-life",
+    "illustration": "anchor",
+    "quiz": {
+      "options": [
+        "To miss an opportunity by acting too late",
+        "To arrive early at the harbor",
+        "To change travel plans voluntarily",
+        "To forget your luggage at home"
+      ],
+      "correctIndex": 0,
+      "explanation": "Just like missing a departing ferry, it means acting after the chance has passed."
+    }
+  },
+  {
+    "id": "pull-yourself-together",
+    "expression": "Pull yourself together",
+    "pronunciation": "/pʊl jɔːrˈself təˈɡeð.ər/",
+    "definition": "To calm down and regain control of your emotions after being upset or stressed.",
+    "turkishMeaning": "Kendini toparlamak, sakinleşip kontrolü ele almak",
+    "example": "Take a deep breath, pull yourself together, and walk back into the room.",
+    "exampleTranslation": "Derin bir nefes al, kendini toparla ve odaya geri dön.",
+    "level": "B2",
+    "category": "emotions-mindset",
+    "illustration": "anchor",
+    "quiz": {
+      "options": [
+        "To regain composure and calm down",
+        "To pack your bags for a trip",
+        "To work overtime without breaks",
+        "To ask friends for financial help"
+      ],
+      "correctIndex": 0,
+      "explanation": "Used to encourage someone (or yourself) to recover emotional balance."
+    }
+  },
+  {
+    "id": "the-ball-is-in-your-court",
+    "expression": "The ball is in your court",
+    "pronunciation": "/ðə bɔːl ɪz ɪn jʊər kɔːrt/",
+    "definition": "It is now your responsibility to make the next decision or take the next action.",
+    "turkishMeaning": "Top artık sende, karar sırası sende",
+    "example": "I have sent over the revised proposal, so the ball is in your court now.",
+    "exampleTranslation": "Güncellenmiş teklifi gönderdim, yani top artık sizde.",
+    "level": "B2",
+    "category": "communication",
+    "illustration": "compass",
+    "quiz": {
+      "options": [
+        "It is your turn to decide or act next",
+        "You have won a tennis match",
+        "Someone else must fix the problem",
+        "The discussion is permanently closed"
+      ],
+      "correctIndex": 0,
+      "explanation": "Borrowed from tennis, it signals whose turn it is to respond."
+    }
+  },
+  {
+    "id": "speak-of-the-devil",
+    "expression": "Speak of the devil",
+    "pronunciation": "/spiːk əv ðə ˈdev.əl/",
+    "definition": "Said when the person you were just talking about unexpectedly appears.",
+    "turkishMeaning": "İyi insan lafının üstüne gelir",
+    "example": "Speak of the devil! We were just talking about your trip to Lisbon.",
+    "exampleTranslation": "İyi insan lafının üstüne gelir! Tam da senin Lizbon seyahatinden bahsediyorduk.",
+    "level": "B1",
+    "category": "social-culture",
+    "illustration": "lightbulb",
+    "quiz": {
+      "options": [
+        "Said when someone you were just mentioning arrives",
+        "To warn someone about a dangerous rumor",
+        "To complain about noisy neighbors",
+        "To tell a scary story at night"
+      ],
+      "correctIndex": 0,
+      "explanation": "In everyday English, this is a lighthearted remark, not an insult."
+    }
+  },
+  {
+    "id": "wrap-your-head-around",
+    "expression": "Wrap your head around",
+    "pronunciation": "/ræp jʊər hed əˈraʊnd/",
+    "definition": "To manage to understand something that seems complex or surprising.",
+    "turkishMeaning": "Aklı ermek, karmaşık bir şeyi kavramak",
+    "example": "It took me a few days to wrap my head around how asynchronous code works.",
+    "exampleTranslation": "Asenkron kodun nasıl çalıştığını kavramam birkaç günümü aldı.",
+    "level": "B2",
+    "category": "problem-solving",
+    "illustration": "puzzle",
+    "quiz": {
+      "options": [
+        "To understand something complicated or surprising",
+        "To wear a warm scarf in winter",
+        "To forget an important detail",
+        "To memorize a list without understanding it"
+      ],
+      "correctIndex": 0,
+      "explanation": "Commonly used when grappling with a new or counterintuitive concept."
+    }
+  },
+  {
+    "id": "back-to-the-drawing-board",
+    "expression": "Back to the drawing board",
+    "pronunciation": "/bæk tuː ðə ˈdrɔː.ɪŋ bɔːrd/",
+    "definition": "Time to start planning something again from the beginning because the first attempt failed.",
+    "turkishMeaning": "En başa dönmek, planı sıfırdan yeniden kurgulamak",
+    "example": "The prototype did not pass user testing, so it is back to the drawing board.",
+    "exampleTranslation": "Prototip kullanıcı testinden geçemedi, bu yüzden en başa dönüyoruz.",
+    "level": "B2",
+    "category": "problem-solving",
+    "illustration": "compass",
+    "quiz": {
+      "options": [
+        "Starting over with a fresh plan after an unsuccessful attempt",
+        "Taking an art class for relaxation",
+        "Celebrating a finished project",
+        "Copying a competitor's design"
+      ],
+      "correctIndex": 0,
+      "explanation": "Refers to engineers or architects returning to their drafting table to redesign."
+    }
+  },
+  {
+    "id": "hang-in-there",
+    "expression": "Hang in there",
+    "pronunciation": "/hæŋ ɪn ðer/",
+    "definition": "Do not give up; stay patient and persistent during a difficult time.",
+    "turkishMeaning": "Dayan, pes etme, az daha sabret",
+    "example": "Finals week is exhausting, but hang in there—only two exams left!",
+    "exampleTranslation": "Final haftası çok yorucu ama dayan, sadece iki sınav kaldı!",
+    "level": "B1",
+    "category": "emotions-mindset",
+    "illustration": "mountain",
+    "quiz": {
+      "options": [
+        "Keep going and do not give up",
+        "Leave a crowded room immediately",
+        "Hang your coat in the hallway",
+        "Wait without doing anything"
+      ],
+      "correctIndex": 0,
+      "explanation": "A warm expression of encouragement when someone is struggling."
+    }
+  },
+  {
+    "id": "better-late-than-never",
+    "expression": "Better late than never",
+    "pronunciation": "/ˈbet.ər leɪt ðæn ˈnev.ər/",
+    "definition": "It is better to do something or arrive after the expected time than not do it at all.",
+    "turkishMeaning": "Geç olsun güç olmasın",
+    "example": "He finally apologized three weeks later—well, better late than never.",
+    "exampleTranslation": "Üç hafta sonra nihayet özür diledi; neyse, geç olsun güç olmasın.",
+    "level": "B1",
+    "category": "daily-life",
+    "illustration": "hourglass",
+    "quiz": {
+      "options": [
+        "Doing something late is still better than not doing it at all",
+        "Arriving late is always unacceptable",
+        "Rushing causes unnecessary mistakes",
+        "Never wait for anyone"
+      ],
+      "correctIndex": 0,
+      "explanation": "Used to acknowledge a delayed action with mild acceptance."
+    }
+  },
+  {
+    "id": "blessings-in-disguise",
+    "expression": "A blessing in disguise",
+    "pronunciation": "/ə ˈbles.ɪŋ ɪn dɪsˈɡaɪz/",
+    "definition": "Something that seems bad or unlucky at first, but turns out to have a good result.",
+    "turkishMeaning": "Hayra vesile olan aksilik, şer gibi görünen hayır",
+    "example": "Missing that flight was a blessing in disguise because I met an old mentor at the gate.",
+    "exampleTranslation": "O uçağı kaçırmak hayra vesile oldu çünkü kapıda eski bir mentorumla karşılaştım.",
+    "level": "B2",
+    "category": "emotions-mindset",
+    "illustration": "weather-cloud",
+    "quiz": {
+      "options": [
+        "An apparent misfortune that leads to a positive outcome",
+        "A surprise gift wrapped in plain paper",
+        "A secret plan that goes wrong",
+        "A compliment that sounds rude"
+      ],
+      "correctIndex": 0,
+      "explanation": "Good fortune hidden behind an initially disappointing event."
+    }
+  },
+  {
+    "id": "read-between-the-lines",
+    "expression": "Read between the lines",
+    "pronunciation": "/riːd bɪˈtwiːn ðə laɪnz/",
+    "definition": "To understand a hidden or implied meaning that is not stated directly.",
+    "turkishMeaning": "Satır aralarını okumak, ima edileni anlamak",
+    "example": "Her email sounded polite, but if you read between the lines, she was disappointed.",
+    "exampleTranslation": "E-postası kibar görünüyordu ama satır aralarını okursan hayal kırıklığına uğramıştı.",
+    "level": "B2",
+    "category": "communication",
+    "illustration": "lightbulb",
+    "quiz": {
+      "options": [
+        "To grasp an unstated, implied meaning",
+        "To skim a book very quickly",
+        "To correct grammar errors in text",
+        "To quote someone word for word"
+      ],
+      "correctIndex": 0,
+      "explanation": "Listening or reading for tone and subtext rather than just literal words."
+    }
+  },
+  {
+    "id": "touch-base",
+    "expression": "Touch base",
+    "pronunciation": "/tʌtʃ beɪs/",
+    "definition": "To briefly contact or reconnect with someone to share updates.",
+    "turkishMeaning": "Kısaca haberleşmek, son durumu konuşmak",
+    "example": "Let us touch base on Friday afternoon to review the Q3 numbers.",
+    "exampleTranslation": "Üçüncü çeyrek rakamlarını gözden geçirmek için Cuma öğleden sonra kısaca haberleşelim.",
+    "level": "B2",
+    "category": "work-business",
+    "illustration": "bridge",
+    "quiz": {
+      "options": [
+        "To make brief contact for an update",
+        "To sign a binding legal contract",
+        "To cancel a recurring meeting",
+        "To move to a new city"
+      ],
+      "correctIndex": 0,
+      "explanation": "Originally from baseball, now standard workplace English for a quick check-in."
+    }
+  },
+  {
+    "id": "think-outside-the-box",
+    "expression": "Think outside the box",
+    "pronunciation": "/θɪŋk aʊtˈsaɪd ðə bɒks/",
+    "definition": "To think creatively and look beyond conventional or obvious solutions.",
+    "turkishMeaning": "Kalıpların dışında düşünmek, yaratıcı çözümler üretmek",
+    "example": "With a limited budget, the team had to think outside the box to promote the event.",
+    "exampleTranslation": "Sınırlı bir bütçeyle ekip, etkinliği tanıtmak için kalıpların dışında düşünmek zorunda kaldı.",
+    "level": "B1",
+    "category": "problem-solving",
+    "illustration": "lightbulb",
+    "quiz": {
+      "options": [
+        "To approach a problem in an original, creative way",
+        "To follow strict rules without questioning",
+        "To pack items neatly for shipping",
+        "To ignore practical constraints completely"
+      ],
+      "correctIndex": 0,
+      "explanation": "Encourages fresh perspectives instead of standard habits."
+    }
+  },
+  {
+    "id": "sleep-on-it",
+    "expression": "Sleep on it",
+    "pronunciation": "/sliːp ɒn ɪt/",
+    "definition": "To wait until the next day before making an important decision.",
+    "turkishMeaning": "Üzerine bir gece düşünmek, acele karar vermemek",
+    "example": "It is a generous job offer, but I would like to sleep on it before replying.",
+    "exampleTranslation": "Çok cömert bir iş teklifi ama yanıt vermeden önce üzerine bir gece düşünmek istiyorum.",
+    "level": "B1",
+    "category": "daily-life",
+    "illustration": "weather-cloud",
+    "quiz": {
+      "options": [
+        "To delay a decision overnight to think clearly",
+        "To forget about a responsibility",
+        "To take a nap during office hours",
+        "To accept an offer immediately"
+      ],
+      "correctIndex": 0,
+      "explanation": "Giving your mind overnight rest often brings clarity."
+    }
+  },
+  {
+    "id": "on-thin-ice",
+    "expression": "On thin ice",
+    "pronunciation": "/ɒn θɪn aɪs/",
+    "definition": "In a risky or precarious situation where one mistake could cause serious trouble.",
+    "turkishMeaning": "İnce buz üstünde yürümek, riskli bir durumda olmak",
+    "example": "After missing two deadlines, he knew he was on thin ice with his manager.",
+    "exampleTranslation": "İki teslim tarihini kaçırdıktan sonra yöneticisinin gözünde ince buz üstünde olduğunu biliyordu.",
+    "level": "B2",
+    "category": "emotions-mindset",
+    "illustration": "ice-break",
+    "quiz": {
+      "options": [
+        "In a risky position where another mistake could cause trouble",
+        "Skating skillfully on a frozen lake",
+        "Feeling completely safe and relaxed",
+        "Making steady financial progress"
+      ],
+      "correctIndex": 0,
+      "explanation": "One wrong step on thin ice can make it crack beneath you."
+    }
+  },
+  {
+    "id": "keep-an-eye-on",
+    "expression": "Keep an eye on",
+    "pronunciation": "/kiːp ən aɪ ɒn/",
+    "definition": "To watch or monitor someone or something carefully.",
+    "turkishMeaning": "Göz kulak olmak, yakından takip etmek",
+    "example": "Could you keep an eye on my laptop while I grab a coffee?",
+    "exampleTranslation": "Kahve alıp gelene kadar dizüstü bilgisayarıma göz kulak olabilir misin?",
+    "level": "B1",
+    "category": "daily-life",
+    "illustration": "compass",
+    "quiz": {
+      "options": [
+        "To watch over or monitor carefully",
+        "To ignore something intentionally",
+        "To admire a piece of art",
+        "To lose track of time"
+      ],
+      "correctIndex": 0,
+      "explanation": "Used for both watching belongings and monitoring ongoing situations."
+    }
+  },
+  {
+    "id": "in-the-long-run",
+    "expression": "In the long run",
+    "pronunciation": "/ɪn ðə lɒŋ rʌn/",
+    "definition": "Over a long period of time; eventually, considering future consequences.",
+    "turkishMeaning": "Uzun vadede, sonunda",
+    "example": "Learning to write clean tests takes effort now, but it saves hours in the long run.",
+    "exampleTranslation": "Temiz testler yazmayı öğrenmek şimdi çaba gerektirir ama uzun vadede saatler kazandırır.",
+    "level": "B1",
+    "category": "problem-solving",
+    "illustration": "mountain",
+    "quiz": {
+      "options": [
+        "Over an extended period of time in the future",
+        "During a marathon race",
+        "Immediately within five minutes",
+        "Only under emergency conditions"
+      ],
+      "correctIndex": 0,
+      "explanation": "Contrasts short-term effort with long-term benefits."
+    }
+  },
+  {
+    "id": "get-cold-feet",
+    "expression": "Get cold feet",
+    "pronunciation": "/ɡet kəʊld fiːt/",
+    "definition": "To suddenly feel nervous or doubtful about something important you planned to do.",
+    "turkishMeaning": "Son anda gözü korkmak, tereddüde düşüp vazgeçme noktasına gelmek",
+    "example": "He was excited to move abroad, but he got cold feet the week before departure.",
+    "exampleTranslation": "Yurt dışına taşınacağı için heyecanlıydı ama gidişten bir hafta önce gözü korktu.",
+    "level": "B2",
+    "category": "emotions-mindset",
+    "illustration": "ice-break",
+    "quiz": {
+      "options": [
+        "To become too nervous to go through with a plan",
+        "To forget to wear warm socks",
+        "To feel unusually confident",
+        "To rush into a decision blindly"
+      ],
+      "correctIndex": 0,
+      "explanation": "Describes last-minute hesitation before a big commitment."
+    }
+  },
+  {
+    "id": "spill-the-beans",
+    "expression": "Spill the beans",
+    "pronunciation": "/spɪl ðə biːnz/",
+    "definition": "To reveal secret information, often unintentionally or under pressure.",
+    "turkishMeaning": "Baklayı ağzından çıkarmak, sırrı dökmek",
+    "example": "Come on, spill the beans—who is the surprise guest tonight?",
+    "exampleTranslation": "Hadi baklayı ağzından çıkar; bu akşamki sürpriz konuk kim?",
+    "level": "B2",
+    "category": "communication",
+    "illustration": "puzzle",
+    "quiz": {
+      "options": [
+        "To disclose a secret",
+        "To make a mess in the kitchen",
+        "To keep quiet during a meeting",
+        "To exaggerate a story"
+      ],
+      "correctIndex": 0,
+      "explanation": "A playful, informal way to ask someone to share hidden news."
+    }
+  },
+  {
+    "id": "take-with-a-grain-of-salt",
+    "expression": "Take it with a grain of salt",
+    "pronunciation": "/teɪk ɪt wɪð ə ɡreɪn əv sɒlt/",
+    "definition": "To view something with healthy skepticism and not accept it as completely true.",
+    "turkishMeaning": "İhtiyatla yaklaşmak, bire bir doğru kabul etmemek",
+    "example": "Social media reviews can be biased, so take them with a grain of salt.",
+    "exampleTranslation": "Sosyal medya yorumları taraflı olabiliyor, bu yüzden onlara biraz ihtiyatla yaklaş.",
+    "level": "C1",
+    "category": "communication",
+    "illustration": "scales",
+    "quiz": {
+      "options": [
+        "To listen skeptically without assuming total accuracy",
+        "To add seasoning before tasting food",
+        "To believe every rumor immediately",
+        "To memorize statistics carefully"
+      ],
+      "correctIndex": 0,
+      "explanation": "Reminds us to verify claims rather than accepting them at face value."
+    }
+  },
+  {
+    "id": "play-it-by-ear",
+    "expression": "Play it by ear",
+    "pronunciation": "/pleɪ ɪt baɪ ɪər/",
+    "definition": "To decide how to handle a situation as it develops, rather than following a strict plan.",
+    "turkishMeaning": "Doğaçlama gitmek, duruma göre hareket etmek",
+    "example": "We do not have a fixed itinerary for Sunday—let us just play it by ear.",
+    "exampleTranslation": "Pazar günü için kesin bir programımız yok; duruma göre hareket edelim.",
+    "level": "B2",
+    "category": "daily-life",
+    "illustration": "feather",
+    "quiz": {
+      "options": [
+        "To improvise and adapt as things unfold",
+        "To listen to classical music",
+        "To follow a strict minute-by-minute schedule",
+        "To ignore everyone's advice"
+      ],
+      "correctIndex": 0,
+      "explanation": "Borrowed from musicians playing a melody without reading sheet music."
+    }
+  },
+  {
+    "id": "up-in-the-air",
+    "expression": "Up in the air",
+    "pronunciation": "/ʌp ɪn ði er/",
+    "definition": "Uncertain or still undecided.",
+    "turkishMeaning": "Henüz belirsiz, havada kalmış",
+    "example": "Our summer vacation dates are still up in the air until the project wraps up.",
+    "exampleTranslation": "Proje tamamlanana kadar yaz tatili tarihlerimiz hâlâ belirsiz.",
+    "level": "B2",
+    "category": "daily-life",
+    "illustration": "weather-cloud",
+    "quiz": {
+      "options": [
+        "Still undecided or uncertain",
+        "Confirmed and booked in advance",
+        "Traveling by airplane",
+        "Extremely joyful and excited"
+      ],
+      "correctIndex": 0,
+      "explanation": "Like a tossed coin before it lands, the outcome is not settled yet."
+    }
+  },
+  {
+    "id": "a-silver-lining",
+    "expression": "Every cloud has a silver lining",
+    "pronunciation": "/ˈev.ri klaʊd hæz ə ˈsɪl.vər ˈlaɪ.nɪŋ/",
+    "definition": "Every difficult or sad situation has a hopeful or positive aspect.",
+    "turkishMeaning": "Her şerde bir hayır vardır",
+    "example": "Losing that client hurt at first, but every cloud has a silver lining—it freed us for better work.",
+    "exampleTranslation": "O müşteriyi kaybetmek başta üzdü ama her şerde bir hayır vardır; daha iyi işlere yer açtı.",
+    "level": "B2",
+    "category": "emotions-mindset",
+    "illustration": "weather-cloud",
+    "quiz": {
+      "options": [
+        "Even bad situations contain something positive",
+        "Rainstorms always last longer than expected",
+        "Success comes without any effort",
+        "It is useless to stay optimistic"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sunlight shining behind a dark cloud creates a bright silver edge."
+    }
+  },
+  {
+    "id": "burn-bridges",
+    "expression": "Burn your bridges",
+    "pronunciation": "/bɜːrn jʊər ˈbrɪdʒ.ɪz/",
+    "definition": "To permanently damage a relationship or option so you cannot return to it later.",
+    "turkishMeaning": "Gemileri yakmak, geri dönüş yolunu tamamen kapatmak",
+    "example": "Even if you leave the company, try not to burn your bridges with former colleagues.",
+    "exampleTranslation": "Şirketten ayrılsan bile eski iş arkadaşlarınla köprüleri yakmamaya çalış.",
+    "level": "C1",
+    "category": "social-culture",
+    "illustration": "bridge",
+    "quiz": {
+      "options": [
+        "To destroy a relationship so going back is impossible",
+        "To build stronger professional connections",
+        "To travel across a river at night",
+        "To take a short break from work"
+      ],
+      "correctIndex": 0,
+      "explanation": "In ancient warfare, burning a bridge prevented retreat."
+    }
+  },
+  {
+    "id": "twist-someones-arm",
+    "expression": "Twist someone's arm",
+    "pronunciation": "/twɪst ˈsʌm.wʌnz ɑːrm/",
+    "definition": "To persuade someone to do something they were initially reluctant to do.",
+    "turkishMeaning": "Israrla ikna etmek, zorla razı etmek",
+    "example": "I was planning to stay in, but you twisted my arm—let us go grab dinner.",
+    "exampleTranslation": "Evde kalmayı planlıyordum ama beni ikna ettin; hadi akşam yemeğine çıkalım.",
+    "level": "B2",
+    "category": "social-culture",
+    "illustration": "bridge",
+    "quiz": {
+      "options": [
+        "To strongly persuade someone into agreeing",
+        "To injure someone during sports",
+        "To refuse an invitation politely",
+        "To help someone carry heavy bags"
+      ],
+      "correctIndex": 0,
+      "explanation": "Usually used playfully when a friend convinces you to join them."
+    }
+  },
+  {
+    "id": "the-elephant-in-the-room",
+    "expression": "The elephant in the room",
+    "pronunciation": "/ði ˈel.ɪ.fənt ɪn ðə ruːm/",
+    "definition": "An obvious problem or awkward truth that everyone notices but avoids mentioning.",
+    "turkishMeaning": "Herkesin bildiği ama kimsenin konuşmak istemediği bariz sorun",
+    "example": "Nobody wanted to mention the budget cuts, even though it was the elephant in the room.",
+    "exampleTranslation": "Bütçe kesintileri odadaki fil gibi ortada olmasına rağmen kimse ondan söz etmek istemedi.",
+    "level": "C1",
+    "category": "communication",
+    "illustration": "puzzle",
+    "quiz": {
+      "options": [
+        "An obvious issue that people deliberately avoid discussing",
+        "A small detail nobody notices",
+        "An unexpected guest at a party",
+        "A harmless misunderstanding"
+      ],
+      "correctIndex": 0,
+      "explanation": "It is impossible to miss an elephant in a room, yet everyone pretends not to see it."
+    }
+  },
+  {
+    "id": "go-the-extra-mile",
+    "expression": "Go the extra mile",
+    "pronunciation": "/ɡəʊ ði ˈek.strə maɪl/",
+    "definition": "To make more effort than what is strictly expected or required.",
+    "turkishMeaning": "Beklenenden fazlasını yapmak, ekstra çaba göstermek",
+    "example": "Our support team always goes the extra mile to make sure customers feel heard.",
+    "exampleTranslation": "Destek ekibimiz müşterilerin kendini anlaşılmış hissetmesi için her zaman ekstra çaba gösterir.",
+    "level": "B2",
+    "category": "work-business",
+    "illustration": "mountain",
+    "quiz": {
+      "options": [
+        "To put in extra effort beyond the minimum requirement",
+        "To jog an additional kilometer",
+        "To ask for a higher salary",
+        "To delegate tasks to coworkers"
+      ],
+      "correctIndex": 0,
+      "explanation": "Doing more than asked builds trust and excellence."
+    }
+  },
+  {
+    "id": "hit-the-sack",
+    "expression": "Hit the sack",
+    "pronunciation": "/hɪt ðə sæk/",
+    "definition": "To go to bed to sleep.",
+    "turkishMeaning": "Yatağa girmek, uyumaya gitmek",
+    "example": "I have an early flight tomorrow, so I am going to hit the sack around ten.",
+    "exampleTranslation": "Yarın erken bir uçuşum var, bu yüzden saat on gibi yatacağım.",
+    "level": "B1",
+    "category": "daily-life",
+    "illustration": "feather",
+    "quiz": {
+      "options": [
+        "To go to bed",
+        "To start a morning workout",
+        "To pack groceries into a bag",
+        "To get fired from a job"
+      ],
+      "correctIndex": 0,
+      "explanation": "Informal everyday English; \"hit the hay\" has the exact same meaning."
+    }
+  },
+  {
+    "id": "keep-your-chin-up",
+    "expression": "Keep your chin up",
+    "pronunciation": "/kiːp jʊər tʃɪn ʌp/",
+    "definition": "Stay cheerful and hopeful despite a setback or disappointment.",
+    "turkishMeaning": "Moralini bozma, başını dik tut",
+    "example": "I know the interview was tough, but keep your chin up—better opportunities are coming.",
+    "exampleTranslation": "Mülakatın zor geçtiğini biliyorum ama başını dik tut; daha iyi fırsatlar gelecek.",
+    "level": "B1",
+    "category": "emotions-mindset",
+    "illustration": "flame",
+    "quiz": {
+      "options": [
+        "Stay optimistic during a difficult moment",
+        "Look at the ceiling while thinking",
+        "Argue stubbornly with others",
+        "Hide your true feelings forever"
+      ],
+      "correctIndex": 0,
+      "explanation": "Posture reflects mood—lifting your chin symbolizes resilience."
+    }
+  },
+  {
+    "id": "bend-over-backwards",
+    "expression": "Bend over backwards",
+    "pronunciation": "/bend ˈəʊ.vər ˈbæk.wərdz/",
+    "definition": "To try very hard to help or accommodate someone.",
+    "turkishMeaning": "Birini memnun etmek için elinden gelen her şeyi yapmak",
+    "example": "They bent over backwards to deliver the custom order before the wedding.",
+    "exampleTranslation": "Özel siparişi düğünden önce yetiştirmek için ellerinden gelen her şeyi yaptılar.",
+    "level": "C1",
+    "category": "social-culture",
+    "illustration": "scales",
+    "quiz": {
+      "options": [
+        "To make a huge effort to help or please someone",
+        "To stretch before gymnastics",
+        "To refuse a reasonable request",
+        "To walk away from a responsibility"
+      ],
+      "correctIndex": 0,
+      "explanation": "Shows extraordinary willingness to accommodate another person."
+    }
+  },
+  {
+    "id": "a-blessing-and-a-curse",
+    "expression": "A double-edged sword",
+    "pronunciation": "/ə ˈdʌb.əl edʒd sɔːrd/",
+    "definition": "Something that has both favorable and unfavorable consequences.",
+    "turkishMeaning": "İki ucu keskin bıçak, hem faydalı hem riskli durum",
+    "example": "Working remotely is a double-edged sword: great flexibility, yet harder to disconnect.",
+    "exampleTranslation": "Uzaktan çalışmak iki ucu keskin bıçak gibidir: harika bir esneklik ama işten kopması zor.",
+    "level": "C1",
+    "category": "problem-solving",
+    "illustration": "scales",
+    "quiz": {
+      "options": [
+        "Something that brings both advantages and drawbacks",
+        "A completely harmless tool",
+        "An unfair legal decision",
+        "A guaranteed path to success"
+      ],
+      "correctIndex": 0,
+      "explanation": "A sword with two sharp edges can cut both your opponent and yourself."
+    }
+  },
+  {
+    "id": "bark-up-the-wrong-tree",
+    "expression": "Bark up the wrong tree",
+    "pronunciation": "/bɑːrk ʌp ðə rɒŋ triː/",
+    "definition": "To pursue a mistaken line of thought or accuse the wrong person.",
+    "turkishMeaning": "Yanlış kapıyı çalmak, suçu veya çözümü yanlış yerde aramak",
+    "example": "If you think I changed the settings, you are barking up the wrong tree.",
+    "exampleTranslation": "Ayarları benim değiştirdiğimi düşünüyorsan yanlış kapıyı çalıyorsun.",
+    "level": "B2",
+    "category": "problem-solving",
+    "illustration": "compass",
+    "quiz": {
+      "options": [
+        "To follow a mistaken assumption or blame the wrong person",
+        "To train a dog in the park",
+        "To discover a hidden clue",
+        "To shout loudly in anger"
+      ],
+      "correctIndex": 0,
+      "explanation": "Comes from hunting dogs barking at a tree after the animal already escaped elsewhere."
+    }
+  },
+  {
+    "id": "move-the-needle",
+    "expression": "Move the needle",
+    "pronunciation": "/muːv ðə ˈniː.dl/",
+    "definition": "To make a noticeable, measurable difference in results.",
+    "turkishMeaning": "Sonuçlarda gözle görülür gerçek bir fark yaratmak",
+    "example": "Tweaking the footer font will not move the needle—we need a clearer headline.",
+    "exampleTranslation": "Alt bilgi yazı tipini değiştirmek fark yaratmaz; daha net bir başlığa ihtiyacımız var.",
+    "level": "C1",
+    "category": "work-business",
+    "illustration": "compass",
+    "quiz": {
+      "options": [
+        "To create a meaningful, measurable impact",
+        "To sew a button onto a shirt",
+        "To make a tiny invisible change",
+        "To slow down a project"
+      ],
+      "correctIndex": 0,
+      "explanation": "Refers to causing an analog gauge needle to visibly shift."
+    }
+  },
+  {
+    "id": "on-cloud-nine",
+    "expression": "On cloud nine",
+    "pronunciation": "/ɒn klaʊd naɪn/",
+    "definition": "Feeling extremely happy and elated.",
+    "turkishMeaning": "Mutluluktan havalara uçmak, ayakları yerden kesilmek",
+    "example": "Ever since she received the scholarship email, she has been on cloud nine.",
+    "exampleTranslation": "Burs e-postasını aldığından beri mutluluktan havalara uçuyor.",
+    "level": "B1",
+    "category": "emotions-mindset",
+    "illustration": "feather",
+    "quiz": {
+      "options": [
+        "Extremely happy and joyful",
+        "Confused about complex instructions",
+        "Slightly anxious before a speech",
+        "Exhausted after a long flight"
+      ],
+      "correctIndex": 0,
+      "explanation": "A vivid, cheerful idiom for pure bliss."
+    }
+  },
+  {
+    "id": "take-the-plunge",
+    "expression": "Take the plunge",
+    "pronunciation": "/teɪk ðə plʌndʒ/",
+    "definition": "To finally commit to an important, risky, or exciting decision after thinking about it.",
+    "turkishMeaning": "Cesaretini toplayıp büyük adımı atmak",
+    "example": "After years of planning, they took the plunge and opened their own bakery.",
+    "exampleTranslation": "Yıllarca planladıktan sonra cesaretlerini toplayıp kendi fırınlarını açtılar.",
+    "level": "C1",
+    "category": "emotions-mindset",
+    "illustration": "anchor",
+    "quiz": {
+      "options": [
+        "To commit decisively to a big, uncertain step",
+        "To swim in shallow water",
+        "To delay a decision indefinitely",
+        "To back out of a promise"
+      ],
+      "correctIndex": 0,
+      "explanation": "Like diving into cool water instead of standing at the edge."
+    }
+  },
+  {
+    "id": "weather-the-storm",
+    "expression": "Weather the storm",
+    "pronunciation": "/ˈweð.ər ðə stɔːrm/",
+    "definition": "To survive and get through a very difficult period without collapsing.",
+    "turkishMeaning": "Fırtınayı atlatmak, zorlu dönemi sağlam geçirmek",
+    "example": "Small cafés had to adapt quickly to weather the economic storm.",
+    "exampleTranslation": "Küçük kafeler ekonomik fırtınayı atlatmak için hızla uyum sağlamak zorunda kaldı.",
+    "level": "C1",
+    "category": "problem-solving",
+    "illustration": "anchor",
+    "quiz": {
+      "options": [
+        "To endure and survive a tough situation",
+        "To check the weekend weather forecast",
+        "To surrender at the first sign of trouble",
+        "To cause an unnecessary argument"
+      ],
+      "correctIndex": 0,
+      "explanation": "A nautical metaphor for a ship staying afloat until calm returns."
+    }
+  },
+  {
+    "id": "food-for-thought",
+    "expression": "Food for thought",
+    "pronunciation": "/fuːd fɔːr θɔːt/",
+    "definition": "An idea or piece of information worth thinking about carefully.",
+    "turkishMeaning": "Üzerinde düşünmeye değer bir fikir, kafa yoracak konu",
+    "example": "Her talk on digital minimalism gave us plenty of food for thought.",
+    "exampleTranslation": "Dijital minimalizm üzerine konuşması bize üzerinde düşünecek çok şey verdi.",
+    "level": "B2",
+    "category": "communication",
+    "illustration": "lightbulb",
+    "quiz": {
+      "options": [
+        "Something interesting that makes you reflect",
+        "A healthy snack before studying",
+        "A boring lecture with no takeaways",
+        "An urgent financial bill"
+      ],
+      "correctIndex": 0,
+      "explanation": "Just as food nourishes the body, good ideas nourish the mind."
+    }
+  },
+  {
+    "id": "tip-of-the-iceberg",
+    "expression": "The tip of the iceberg",
+    "pronunciation": "/ðə tɪp əv ði ˈaɪs.bɜːrɡ/",
+    "definition": "Only a small, visible part of a much larger problem or situation.",
+    "turkishMeaning": "Buzdağının görünen kısmı",
+    "example": "These few customer complaints are just the tip of the iceberg.",
+    "exampleTranslation": "Bu birkaç müşteri şikâyeti sadece buzdağının görünen kısmı.",
+    "level": "B2",
+    "category": "problem-solving",
+    "illustration": "ice-break",
+    "quiz": {
+      "options": [
+        "A small visible sign of a much bigger hidden issue",
+        "The easiest step of a recipe",
+        "A problem that is already completely solved",
+        "A minor winter inconvenience"
+      ],
+      "correctIndex": 0,
+      "explanation": "Most of an iceberg lies unseen beneath the ocean surface."
+    }
+  }
+]
