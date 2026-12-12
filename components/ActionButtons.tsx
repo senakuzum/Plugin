@@ -6,7 +6,7 @@ interface ActionButtonsProps {
   onToggleFavorite: () => void;
   onSpeak: () => void;
   onOpenQuiz: () => void;
-  onPreviewNext: () => void;
+  onSwitchIdiom: () => void;
 }
 
 export const ActionButtons: React.FC<ActionButtonsProps> = ({
@@ -15,7 +15,7 @@ export const ActionButtons: React.FC<ActionButtonsProps> = ({
   onToggleFavorite,
   onSpeak,
   onOpenQuiz,
-  onPreviewNext,
+  onSwitchIdiom,
 }) => {
   return (
     <div className="action-bar" role="group" aria-label="Idiom Actions">
@@ -40,17 +40,17 @@ export const ActionButtons: React.FC<ActionButtonsProps> = ({
 
       <button type="button" className="action-btn" onClick={onOpenQuiz}>
         <span aria-hidden="true">✎</span>
-        <span>Quiz</span>
+        <span>Daily Quiz</span>
       </button>
 
       <button
         type="button"
         className="action-btn"
-        onClick={onPreviewNext}
-        title="Preview another idiom without changing today's official idiom"
+        onClick={onSwitchIdiom}
+        title="Switch to another idiom for today"
       >
-        <span aria-hidden="true">→</span>
-        <span>Preview</span>
+        <span aria-hidden="true">↻</span>
+        <span>Switch</span>
       </button>
     </div>
   );

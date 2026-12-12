@@ -4,17 +4,24 @@ import { IdiomIllustration } from './IdiomIllustration';
 
 interface IdiomCardProps {
   idiom: Idiom;
-  isPreviewMode: boolean;
+  isSwitched: boolean;
 }
 
-export const IdiomCard: React.FC<IdiomCardProps> = ({ idiom, isPreviewMode }) => {
+export const IdiomCard: React.FC<IdiomCardProps> = ({ idiom, isSwitched }) => {
   return (
     <section className="journal-card" aria-label="Daily Idiom Card">
       <div className="card-eyebrow-row">
-        <span className={`eyebrow ${isPreviewMode ? 'eyebrow-muted' : ''}`}>
-          {isPreviewMode ? 'DISCOVERY PREVIEW' : "TODAY'S IDIOM"}
+        <span className={`eyebrow ${isSwitched ? 'eyebrow-muted' : ''}`}>
+          {isSwitched ? 'SELECTED FOR TODAY' : "TODAY'S IDIOM"}
         </span>
-        <span className="level-pill">{idiom.level}</span>
+        <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+          {idiom.examPack === 'toefl-ielts' && (
+            <span className="level-pill" style={{ background: 'var(--highlight-butter)' }}>
+              TOEFL / IELTS
+            </span>
+          )}
+          <span className="level-pill">{idiom.level}</span>
+        </div>
       </div>
 
       <div className="idiom-hero">

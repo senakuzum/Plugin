@@ -4,57 +4,122 @@ import { ExampleCard } from '../../components/ExampleCard';
 import { Favorites } from '../../components/Favorites';
 import { Header } from '../../components/Header';
 import { IdiomCard } from '../../components/IdiomCard';
+import { ProUpgrade } from '../../components/ProUpgrade';
 import { Quiz } from '../../components/Quiz';
 import { Settings } from '../../components/Settings';
+import { WeeklyQuiz } from '../../components/WeeklyQuiz';
 import {
   formatHeaderDate,
   getAllIdioms,
   getDailyIdiom,
-  getDailyIdiomIndex,
-  getIdiomByIndex,
+  getIdiomById,
+  getNextSwitchIdiom,
+  getWeeklyQuizIdioms,
+  toLocalDateKey,
 } from '../../services/daily-idiom';
+import { getSyncedIdioms } from '../../services/idiom-sync';
 import { speakIdiom } from '../../services/pronunciation';
 import {
+  DEFAULT_ENTITLEMENT,
   DEFAULT_QUIZ_STATS,
   DEFAULT_SETTINGS,
+  loadDailySelection,
+  loadEntitlement,
   loadFavorites,
+  loadLearningHistory,
   loadQuizStats,
   loadSettings,
+  recordDailyLearning,
   resetLearningProgress,
+  saveDailySelection,
+  saveEntitlement,
   saveFavorites,
   saveQuizStats,
   saveSettings,
 } from '../../services/storage';
-import type { ActiveView, Idiom, QuizStats, UserSettings } from '../../types/idiom';
+import type {
+  ActiveView,
+  DailySelectionState,
+  EntitlementState,
+  Idiom,
+  LearningHistoryEntry,
+  QuizStats,
+  UserSettings,
+} from '../../types/idiom';
+
+const FREE_DAILY_SWITCH_LIMIT = 2;
 
 export default function App() {
-  const allIdioms = useMemo(() => getAllIdioms(), []);
-  const officialDailyIdiom = useMemo(() => getDailyIdiom(), []);
-  const officialIndex = useMemo(
-    () => getDailyIdiomIndex(allIdioms.length),
-    [allIdioms.length],
-  );
+  const todayKey = useMemo(() => toLocalDateKey(), []);
   const dateLabel = useMemo(() => formatHeaderDate(), []);
 
+  const [catalog, setCatalog] = useState<Idiom[]>(() => getAllIdioms());
+  const officialDailyIdiom = useMemo(() => getDailyIdiom(new Date(), catalog), [catalog]);
+
   const [view, setView] = useState<ActiveView>('today');
-  const [previewOffset, setPreviewOffset] = useState(0);
+  const [dailySelection, setDailySelection] = useState<DailySelectionState>({
+    date: todayKey,
+    idiomId: officialDailyIdiom.id,
+    switchesUsed: 0,
+  });
+  const [history, setHistory] = useState<LearningHistoryEntry[]>([]);
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
   const [settings, setSettings] = useState<UserSettings>(DEFAULT_SETTINGS);
   const [quizStats, setQuizStats] = useState<QuizStats>(DEFAULT_QUIZ_STATS);
+  const [entitlement, setEntitlement] = useState<EntitlementState>(DEFAULT_ENTITLEMENT);
+  const [packFilter, setPackFilter] = useState<'all' | 'toefl-ielts'>('all');
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [switchLimitReached, setSwitchLimitReached] = useState(false);
 
   useEffect(() => {
     void (async () => {
-      const [favs, loadedSettings, loadedStats] = await Promise.all([
+      const [
+        syncedCatalog,
+        favs,
+        loadedSettings,
+        loadedStats,
+        loadedSelection,
+        loadedEntitlement,
+        loadedHistory,
+      ] = await Promise.all([
+        getSyncedIdioms(),
         loadFavorites(),
         loadSettings(),
         loadQuizStats(),
+        loadDailySelection(),
+        loadEntitlement(),
+        loadLearningHistory(),
       ]);
+
+      setCatalog(syncedCatalog);
+      const todayOfficial = getDailyIdiom(new Date(), syncedCatalog);
+
+      let activeSelection: DailySelectionState;
+      if (
+        loadedSelection &&
+        loadedSelection.date === todayKey &&
+        getIdiomById(loadedSelection.idiomId, syncedCatalog)
+      ) {
+        activeSelection = loadedSelection;
+      } else {
+        activeSelection = {
+          date: todayKey,
+          idiomId: todayOfficial.id,
+          switchesUsed: 0,
+        };
+        await saveDailySelection(activeSelection);
+      }
+
+      setDailySelection(activeSelection);
       setFavoriteIds(favs);
       setSettings(loadedSettings);
       setQuizStats(loadedStats);
+      setEntitlement(loadedEntitlement);
+
+      const updatedHistory = await recordDailyLearning(todayKey, activeSelection.idiomId);
+      setHistory(updatedHistory.length > 0 ? updatedHistory : loadedHistory);
     })();
-  }, []);
+  }, [todayKey]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -66,13 +131,33 @@ export default function App() {
     }
   }, [settings.theme]);
 
-  const activeIdiom: Idiom = useMemo(() => {
-    if (previewOffset === 0) return officialDailyIdiom;
-    return getIdiomByIndex(officialIndex + previewOffset);
-  }, [officialDailyIdiom, officialIndex, previewOffset]);
+  const accessibleCatalog = useMemo(() => {
+    if (entitlement.tier === 'free') {
+      return catalog.filter((item) => item.examPack !== 'toefl-ielts');
+    }
+    if (packFilter === 'toefl-ielts') {
+      const examOnly = catalog.filter((item) => item.examPack === 'toefl-ielts');
+      return examOnly.length > 0 ? examOnly : catalog;
+    }
+    return catalog;
+  }, [catalog, entitlement.tier, packFilter]);
 
-  const isPreviewMode = previewOffset !== 0;
+  const activeIdiom: Idiom = useMemo(() => {
+    return (
+      getIdiomById(dailySelection.idiomId, accessibleCatalog) ??
+      accessibleCatalog[0] ??
+      officialDailyIdiom
+    );
+  }, [dailySelection.idiomId, accessibleCatalog, officialDailyIdiom]);
+
+  const isSwitched = activeIdiom.id !== officialDailyIdiom.id;
   const isFavorite = favoriteIds.includes(activeIdiom.id);
+
+  const weeklyIdioms = useMemo(
+    () => getWeeklyQuizIdioms(history, catalog),
+    [history, catalog],
+  );
+  const daysTracked = Math.min(7, Math.max(1, history.length));
 
   const handleToggleFavorite = async () => {
     const next = isFavorite
@@ -95,6 +180,39 @@ export default function App() {
     });
   };
 
+  const handleSwitchIdiom = async () => {
+    if (
+      entitlement.tier === 'free' &&
+      dailySelection.switchesUsed >= FREE_DAILY_SWITCH_LIMIT
+    ) {
+      setSwitchLimitReached(true);
+      return;
+    }
+
+    setSwitchLimitReached(false);
+    const nextIdiom = getNextSwitchIdiom(activeIdiom.id, accessibleCatalog);
+    const nextSelection: DailySelectionState = {
+      date: todayKey,
+      idiomId: nextIdiom.id,
+      switchesUsed: dailySelection.switchesUsed + 1,
+    };
+    setDailySelection(nextSelection);
+    await saveDailySelection(nextSelection);
+    const updatedHistory = await recordDailyLearning(todayKey, nextIdiom.id);
+    setHistory(updatedHistory);
+  };
+
+  const handleResetToOfficialToday = async () => {
+    setSwitchLimitReached(false);
+    const resetSelection: DailySelectionState = {
+      date: todayKey,
+      idiomId: officialDailyIdiom.id,
+      switchesUsed: dailySelection.switchesUsed,
+    };
+    setDailySelection(resetSelection);
+    await saveDailySelection(resetSelection);
+  };
+
   const handleRecordQuiz = async (idiomId: string, isCorrect: boolean) => {
     const answeredIds = quizStats.answeredIds.includes(idiomId)
       ? quizStats.answeredIds
@@ -109,6 +227,18 @@ export default function App() {
     await saveQuizStats(nextStats);
   };
 
+  const handleWeeklyQuizComplete = async (correctCount: number, totalCount: number) => {
+    const nextStats: QuizStats = {
+      answeredIds: Array.from(
+        new Set([...quizStats.answeredIds, ...weeklyIdioms.map((item) => item.id)]),
+      ),
+      correctCount: quizStats.correctCount + correctCount,
+      totalAttempts: quizStats.totalAttempts + totalCount,
+    };
+    setQuizStats(nextStats);
+    await saveQuizStats(nextStats);
+  };
+
   const handleUpdateSettings = async (next: UserSettings) => {
     setSettings(next);
     await saveSettings(next);
@@ -118,43 +248,145 @@ export default function App() {
     await resetLearningProgress();
     setFavoriteIds([]);
     setQuizStats(DEFAULT_QUIZ_STATS);
+    const freshSelection: DailySelectionState = {
+      date: todayKey,
+      idiomId: officialDailyIdiom.id,
+      switchesUsed: 0,
+    };
+    setDailySelection(freshSelection);
+    await saveDailySelection(freshSelection);
+    const updatedHistory = await recordDailyLearning(todayKey, officialDailyIdiom.id);
+    setHistory(updatedHistory);
   };
 
-  const handleSelectFavoriteIdiom = (idiom: Idiom) => {
-    const targetIdx = allIdioms.findIndex((item) => item.id === idiom.id);
-    if (targetIdx >= 0) {
-      setPreviewOffset(targetIdx - officialIndex);
-      setView('today');
+  const handleSelectFavoriteIdiom = async (idiom: Idiom) => {
+    const nextSelection: DailySelectionState = {
+      date: todayKey,
+      idiomId: idiom.id,
+      switchesUsed: dailySelection.switchesUsed,
+    };
+    setDailySelection(nextSelection);
+    await saveDailySelection(nextSelection);
+    setView('today');
+  };
+
+  const handleSelectPack = async (nextPack: 'all' | 'toefl-ielts') => {
+    if (nextPack === 'toefl-ielts' && entitlement.tier === 'free') {
+      setView('pro');
+      return;
     }
+    setPackFilter(nextPack);
+    const pool =
+      nextPack === 'toefl-ielts'
+        ? catalog.filter((item) => item.examPack === 'toefl-ielts')
+        : catalog;
+    const first = pool[0];
+    if (first) {
+      const nextSelection: DailySelectionState = {
+        date: todayKey,
+        idiomId: first.id,
+        switchesUsed: dailySelection.switchesUsed,
+      };
+      setDailySelection(nextSelection);
+      await saveDailySelection(nextSelection);
+    }
+  };
+
+  const handleActivateLicense = async (licenseKey: string) => {
+    const next: EntitlementState = {
+      tier: 'pro',
+      licenseKey,
+      activatedAt: new Date().toISOString(),
+    };
+    setEntitlement(next);
+    setSwitchLimitReached(false);
+    setPackFilter('toefl-ielts');
+    await saveEntitlement(next);
+
+    const firstExamIdiom = catalog.find((item) => item.examPack === 'toefl-ielts');
+    if (firstExamIdiom) {
+      const nextSelection: DailySelectionState = {
+        date: todayKey,
+        idiomId: firstExamIdiom.id,
+        switchesUsed: dailySelection.switchesUsed,
+      };
+      setDailySelection(nextSelection);
+      await saveDailySelection(nextSelection);
+    }
+  };
+
+  const handleDeactivateLicense = async () => {
+    setEntitlement(DEFAULT_ENTITLEMENT);
+    setPackFilter('all');
+    await saveEntitlement(DEFAULT_ENTITLEMENT);
   };
 
   return (
     <div className="journal-shell">
       <Header
         dateLabel={dateLabel}
-        onGoHome={() => {
-          setPreviewOffset(0);
-          setView('today');
-        }}
+        tier={entitlement.tier}
+        onOpenPro={() => setView('pro')}
+        onGoHome={() => setView('today')}
         onOpenSettings={() => setView('settings')}
       />
 
       {view === 'today' && (
         <>
-          {isPreviewMode && (
+          {isSwitched && (
             <div className="preview-banner">
-              <span>Previewing discovery idiom</span>
+              <span>
+                Switched for today
+                {entitlement.tier === 'free'
+                  ? ` (${Math.max(0, FREE_DAILY_SWITCH_LIMIT - dailySelection.switchesUsed)} left)`
+                  : ' (Unlimited)'}
+              </span>
               <button
                 type="button"
                 className="text-link-btn"
-                onClick={() => setPreviewOffset(0)}
+                onClick={() => void handleResetToOfficialToday()}
               >
-                Back to Today
+                Today's Official
               </button>
             </div>
           )}
 
-          <IdiomCard idiom={activeIdiom} isPreviewMode={isPreviewMode} />
+          {switchLimitReached && (
+            <div className="preview-banner" style={{ background: 'var(--highlight-butter)' }}>
+              <span>Daily free switch limit reached (2/2)</span>
+              <button
+                type="button"
+                className="text-link-btn"
+                onClick={() => setView('pro')}
+              >
+                Unlock Pro →
+              </button>
+            </div>
+          )}
+
+          <div className="pack-bar" role="group" aria-label="Idiom Pack">
+            <div style={{ display: 'flex', gap: '6px' }}>
+              <button
+                type="button"
+                className={`pack-pill ${packFilter === 'all' ? 'active' : ''}`}
+                onClick={() => void handleSelectPack('all')}
+              >
+                General
+              </button>
+              <button
+                type="button"
+                className={`pack-pill ${packFilter === 'toefl-ielts' ? 'active' : ''}`}
+                onClick={() => void handleSelectPack('toefl-ielts')}
+              >
+                {entitlement.tier === 'pro' ? 'TOEFL & IELTS ★' : 'TOEFL & IELTS 🔒'}
+              </button>
+            </div>
+            <span className="header-date">
+              {entitlement.tier === 'pro' ? 'Unlimited' : `${Math.max(0, FREE_DAILY_SWITCH_LIMIT - dailySelection.switchesUsed)} switches left`}
+            </span>
+          </div>
+
+          <IdiomCard idiom={activeIdiom} isSwitched={isSwitched} />
 
           <ExampleCard
             expression={activeIdiom.expression}
@@ -165,20 +397,45 @@ export default function App() {
           <ActionButtons
             isFavorite={isFavorite}
             isSpeaking={isSpeaking}
-            onToggleFavorite={handleToggleFavorite}
+            onToggleFavorite={() => void handleToggleFavorite()}
             onSpeak={handleSpeak}
             onOpenQuiz={() => setView('quiz')}
-            onPreviewNext={() => setPreviewOffset((prev) => prev + 1)}
+            onSwitchIdiom={() => void handleSwitchIdiom()}
           />
+
+          <div className="weekly-strip">
+            <div style={{ display: 'flex', alignItems: 'center' }}>
+              <span>Week: {daysTracked}/7</span>
+              <span className="weekly-dots" aria-hidden="true">
+                {Array.from({ length: 7 }).map((_, i) => (
+                  <span
+                    key={i}
+                    className={`weekly-dot ${i < daysTracked ? 'filled' : ''}`}
+                  />
+                ))}
+              </span>
+            </div>
+            {daysTracked >= 7 ? (
+              <button
+                type="button"
+                className="text-link-btn"
+                onClick={() => setView('weekly-quiz')}
+              >
+                Weekly Quiz →
+              </button>
+            ) : (
+              <span className="weekly-locked">Unlocks at 7/7</span>
+            )}
+          </div>
         </>
       )}
 
       {view === 'favorites' && (
         <Favorites
-          idioms={allIdioms}
+          idioms={catalog}
           favoriteIds={favoriteIds}
-          onSelectIdiom={handleSelectFavoriteIdiom}
-          onRemoveFavorite={handleRemoveFavorite}
+          onSelectIdiom={(idiom) => void handleSelectFavoriteIdiom(idiom)}
+          onRemoveFavorite={(id) => void handleRemoveFavorite(id)}
           onBack={() => setView('today')}
         />
       )}
@@ -187,7 +444,16 @@ export default function App() {
         <Quiz
           idiom={activeIdiom}
           stats={quizStats}
-          onRecordAnswer={handleRecordQuiz}
+          onRecordAnswer={(id, ok) => void handleRecordQuiz(id, ok)}
+          onBack={() => setView('today')}
+        />
+      )}
+
+      {view === 'weekly-quiz' && (
+        <WeeklyQuiz
+          idioms={weeklyIdioms}
+          daysTracked={daysTracked}
+          onComplete={(c, t) => void handleWeeklyQuizComplete(c, t)}
           onBack={() => setView('today')}
         />
       )}
@@ -195,15 +461,24 @@ export default function App() {
       {view === 'settings' && (
         <Settings
           settings={settings}
-          onUpdateSettings={handleUpdateSettings}
-          onResetProgress={handleResetProgress}
+          onUpdateSettings={(next) => void handleUpdateSettings(next)}
+          onResetProgress={() => void handleResetProgress()}
+          onBack={() => setView('today')}
+        />
+      )}
+
+      {view === 'pro' && (
+        <ProUpgrade
+          entitlement={entitlement}
+          onActivateLicense={(key) => void handleActivateLicense(key)}
+          onDeactivate={() => void handleDeactivateLicense()}
           onBack={() => setView('today')}
         />
       )}
 
       <footer className="journal-footer">
         <span>
-          Your daily dose of English · {quizStats.answeredIds.length}/{allIdioms.length} practiced
+          Your daily dose of English · {quizStats.answeredIds.length}/{catalog.length} practiced
         </span>
         <nav className="footer-nav" aria-label="Footer navigation">
           <button
@@ -215,10 +490,10 @@ export default function App() {
           </button>
           <button
             type="button"
-            className={`footer-link ${view === 'settings' ? 'active' : ''}`}
-            onClick={() => setView('settings')}
+            className={`footer-link ${view === 'pro' ? 'active' : ''}`}
+            onClick={() => setView('pro')}
           >
-            Settings
+            {entitlement.tier === 'pro' ? 'Pro ★' : 'Pro'}
           </button>
         </nav>
       </footer>

@@ -1142,5 +1142,97 @@
       "correctIndex": 0,
       "explanation": "Most of an iceberg lies unseen beneath the ocean surface."
     }
+  },
+  {
+    "id": "the-crux-of-the-matter",
+    "expression": "The crux of the matter",
+    "pronunciation": "/ðə krʌks əv ðə ˈmæt.ər/",
+    "definition": "The most important, central point of an issue or argument.",
+    "turkishMeaning": "Meselenin özü, konunun can alıcı noktası",
+    "example": "The crux of the matter is whether renewable energy can scale fast enough.",
+    "exampleTranslation": "Meselenin özü, yenilenebilir enerjinin yeterince hızlı ölçeklenip ölçeklenemeyeceğidir.",
+    "level": "C1",
+    "category": "communication",
+    "illustration": "compass",
+    "examPack": "toefl-ielts",
+    "quiz": {
+      "options": [
+        "The central and most decisive point of an issue",
+        "An irrelevant minor detail",
+        "A temporary pause in a debate",
+        "The final sentence of an essay"
+      ],
+      "correctIndex": 0,
+      "explanation": "Frequently used in IELTS/TOEFL essays and speaking to focus an argument."
+    }
+  },
+  {
+    "id": "a-paradigm-shift",
+    "expression": "A paradigm shift",
+    "pronunciation": "/ə ˈpær.ə.daɪm ʃɪft/",
+    "definition": "A fundamental change in approach, underlying assumptions, or how something is understood.",
+    "turkishMeaning": "Köklü bir bakış açısı değişimi, paradigma değişikliği",
+    "example": "Remote work caused a paradigm shift in how companies measure productivity.",
+    "exampleTranslation": "Uzaktan çalışma, şirketlerin verimliliği ölçme biçiminde köklü bir paradigma değişimine yol açtı.",
+    "level": "C2",
+    "category": "work-business",
+    "illustration": "lightbulb",
+    "examPack": "toefl-ielts",
+    "quiz": {
+      "options": [
+        "A fundamental transformation in thinking or practice",
+        "A minor adjustment to a daily schedule",
+        "A routine software update",
+        "A disagreement between two colleagues"
+      ],
+      "correctIndex": 0,
+      "explanation": "High-band academic expression ideal for IELTS Writing Task 2 and TOEFL."
+    }
+  },
+  {
+    "id": "play-devils-advocate",
+    "expression": "Play devil's advocate",
+    "pronunciation": "/pleɪ ˈdev.əlz ˈæd.və.kət/",
+    "definition": "To argue the opposite side of an issue in order to test the strength of an idea.",
+    "turkishMeaning": "Şeytanın avukatlığını yapmak, karşıt görüşü test etmek",
+    "example": "Let me play devil's advocate for a moment: what if demand drops next quarter?",
+    "exampleTranslation": "Bir anlığına şeytanın avukatlığını yapayım: ya gelecek çeyrek talep düşerse?",
+    "level": "C1",
+    "category": "problem-solving",
+    "illustration": "scales",
+    "examPack": "toefl-ielts",
+    "quiz": {
+      "options": [
+        "To present a counterargument to test an idea thoroughly",
+        "To intentionally sabotage a team project",
+        "To agree with every opinion in a room",
+        "To avoid taking any responsibility"
+      ],
+      "correctIndex": 0,
+      "explanation": "Shows critical thinking by challenging assumptions constructively."
+    }
+  },
+  {
+    "id": "bridge-the-gap",
+    "expression": "Bridge the gap",
+    "pronunciation": "/brɪdʒ ðə ɡæp/",
+    "definition": "To reduce or eliminate the difference between two groups, ideas, or levels.",
+    "turkishMeaning": "Aradaki farkı kapatmak, iki tarafı buluşturmak",
+    "example": "Targeted mentorship programs can help bridge the gap between theory and practice.",
+    "exampleTranslation": "Hedefli mentorluk programları teori ile pratik arasındaki farkı kapatmaya yardımcı olabilir.",
+    "level": "B2",
+    "category": "social-culture",
+    "illustration": "bridge",
+    "examPack": "toefl-ielts",
+    "quiz": {
+      "options": [
+        "To connect two sides or reduce a divide",
+        "To widen a disagreement deliberately",
+        "To travel across a mountain pass",
+        "To postpone a difficult conversation"
+      ],
+      "correctIndex": 0,
+      "explanation": "A versatile academic and professional idiom for solving disparities."
+    }
   }
 ]

@@ -22,6 +22,8 @@ export type IllustrationKey =
   | 'scales'
   | 'mountain';
 
+export type ExamPack = 'general' | 'toefl-ielts';
+
 export interface IdiomQuiz {
   options: [string, string, string, string];
   correctIndex: 0 | 1 | 2 | 3;
@@ -39,6 +41,7 @@ export interface Idiom {
   level: DifficultyLevel;
   category: IdiomCategory;
   illustration: IllustrationKey;
+  examPack?: ExamPack;
   quiz: IdiomQuiz;
 }
 
@@ -56,4 +59,29 @@ export interface QuizStats {
   totalAttempts: number;
 }
 
-export type ActiveView = 'today' | 'favorites' | 'quiz' | 'settings';
+export interface DailySelectionState {
+  date: string;
+  idiomId: string;
+  switchesUsed: number;
+}
+
+export interface LearningHistoryEntry {
+  date: string;
+  idiomId: string;
+}
+
+export type PlanTier = 'free' | 'pro';
+
+export interface EntitlementState {
+  tier: PlanTier;
+  licenseKey: string | null;
+  activatedAt: string | null;
+}
+
+export type ActiveView =
+  | 'today'
+  | 'favorites'
+  | 'quiz'
+  | 'weekly-quiz'
+  | 'settings'
+  | 'pro';

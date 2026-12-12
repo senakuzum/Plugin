@@ -1,15 +1,26 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('wxt/browser', () => ({
+  browser: undefined,
+}));
 import {
   getAllIdioms,
   getDailyIdiom,
   getDailyIdiomIndex,
+  getNextSwitchIdiom,
+  getWeeklyQuizIdioms,
   toLocalDateKey,
 } from '../services/daily-idiom';
+import { mergeIdiomCatalog } from '../services/idiom-sync';
+import type { Idiom } from '../types/idiom';
 
 describe('Daily Idiom dataset and selection algorithm', () => {
-  it('contains at least 50 curated idioms with required fields', () => {
+  it('contains at least 50 curated idioms including TOEFL/IELTS exam pack', () => {
     const idioms = getAllIdioms();
     expect(idioms.length).toBeGreaterThanOrEqual(50);
+
+    const examIdioms = idioms.filter((item) => item.examPack === 'toefl-ielts');
+    expect(examIdioms.length).toBeGreaterThanOrEqual(4);
 
     for (const item of idioms) {
       expect(item.id).toBeTruthy();
@@ -43,5 +54,35 @@ describe('Daily Idiom dataset and selection algorithm', () => {
     }
 
     expect(getDailyIdiomIndex(idioms.length, new Date(2026, 0, 1))).toBeGreaterThanOrEqual(0);
+  });
+
+  it('switches to a different idiom and builds a 7-item weekly quiz list', () => {
+    const idioms = getAllIdioms();
+    const first = idioms[0]!;
+    const switched = getNextSwitchIdiom(first.id, idioms);
+    expect(switched.id).not.toBe(first.id);
+
+    const weekly = getWeeklyQuizIdioms(
+      [
+        { date: '2026-12-10', idiomId: idioms[0]!.id },
+        { date: '2026-12-11', idiomId: idioms[1]!.id },
+      ],
+      idioms,
+      new Date(2026, 11, 12),
+    );
+    expect(weekly).toHaveLength(7);
+    expect(new Set(weekly.map((w) => w.id)).size).toBe(7);
+  });
+
+  it('merges remote synced idioms over bundled catalog by id', () => {
+    const idioms = getAllIdioms();
+    const updatedFirst: Idiom = {
+      ...idioms[0]!,
+      definition: 'Updated remote definition for testing.',
+    };
+    const merged = mergeIdiomCatalog([updatedFirst]);
+    expect(merged.find((i) => i.id === updatedFirst.id)?.definition).toBe(
+      'Updated remote definition for testing.',
+    );
   });
 });

@@ -1,13 +1,18 @@
 import React from 'react';
+import type { PlanTier } from '../types/idiom';
 
 interface HeaderProps {
   dateLabel: string;
+  tier: PlanTier;
+  onOpenPro: () => void;
   onOpenSettings: () => void;
   onGoHome: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   dateLabel,
+  tier,
+  onOpenPro,
   onOpenSettings,
   onGoHome,
 }) => {
@@ -39,6 +44,14 @@ export const Header: React.FC<HeaderProps> = ({
 
       <div className="header-right">
         <span className="header-date">{dateLabel}</span>
+        <button
+          type="button"
+          className={`pro-pill-btn ${tier === 'pro' ? 'is-pro' : ''}`}
+          onClick={onOpenPro}
+          title="TOEFL & IELTS Pro"
+        >
+          {tier === 'pro' ? 'PRO' : 'Go Pro'}
+        </button>
         <button
           type="button"
           className="icon-trigger"

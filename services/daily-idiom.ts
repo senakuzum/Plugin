@@ -1,5 +1,5 @@
 import idiomsData from '../data/idioms.json';
-import type { Idiom } from '../types/idiom';
+import type { Idiom, LearningHistoryEntry } from '../types/idiom';
 
 const idioms = idiomsData as Idiom[];
 
@@ -25,10 +25,6 @@ export function formatHeaderDate(date: Date = new Date()): string {
   });
 }
 
-/**
- * Converts a local calendar date into a monotonic day number (days since Unix epoch).
- * Using UTC components of the local Y/M/D avoids DST hour-shift bugs.
- */
 function getLocalDayNumber(date: Date): number {
   const utcMidnight = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
   return Math.floor(utcMidnight / 86_400_000);
@@ -37,8 +33,7 @@ function getLocalDayNumber(date: Date): number {
 /**
  * Deterministic daily index:
  * - Same local date + same dataset => identical idiom across Chrome, Edge, Firefox, Safari.
- * - Uses a coprime stride (7) when dataset length is not divisible by 7 so consecutive days
- *   feel varied and never repeat back-to-back.
+ * - Uses a coprime stride so consecutive days never repeat back-to-back.
  */
 export function getDailyIdiomIndex(
   totalCount: number,
@@ -54,24 +49,84 @@ export function getAllIdioms(): Idiom[] {
   return idioms;
 }
 
-export function getDailyIdiom(date: Date = new Date()): Idiom {
-  const index = getDailyIdiomIndex(idioms.length, date);
-  const selected = idioms[index];
+export function getDailyIdiom(
+  date: Date = new Date(),
+  catalog: Idiom[] = idioms,
+): Idiom {
+  const index = getDailyIdiomIndex(catalog.length, date);
+  const selected = catalog[index];
   if (!selected) {
     throw new Error('Idiom dataset is empty.');
   }
   return selected;
 }
 
-export function getIdiomByIndex(index: number): Idiom {
-  const safeIndex = ((index % idioms.length) + idioms.length) % idioms.length;
-  const selected = idioms[safeIndex];
+export function getIdiomByIndex(
+  index: number,
+  catalog: Idiom[] = idioms,
+): Idiom {
+  const safeIndex = ((index % catalog.length) + catalog.length) % catalog.length;
+  const selected = catalog[safeIndex];
   if (!selected) {
     throw new Error('Idiom dataset is empty.');
   }
   return selected;
 }
 
-export function getIdiomById(id: string): Idiom | undefined {
-  return idioms.find((item) => item.id === id);
+export function getIdiomById(
+  id: string,
+  catalog: Idiom[] = idioms,
+): Idiom | undefined {
+  return catalog.find((item) => item.id === id);
+}
+
+/**
+ * Picks the next idiom in the catalog when the user manually switches today's idiom.
+ */
+export function getNextSwitchIdiom(
+  currentId: string,
+  catalog: Idiom[] = idioms,
+): Idiom {
+  const currentIdx = catalog.findIndex((item) => item.id === currentId);
+  const nextIdx = currentIdx >= 0 ? (currentIdx + 1) % catalog.length : 0;
+  return getIdiomByIndex(nextIdx, catalog);
+}
+
+/**
+ * Builds up to 7 idioms from the user's recent learning history for the Weekly Review Quiz.
+ * Falls back to the past 7 deterministic daily idioms if history has fewer than 7 entries.
+ */
+export function getWeeklyQuizIdioms(
+  history: LearningHistoryEntry[],
+  catalog: Idiom[] = idioms,
+  referenceDate: Date = new Date(),
+): Idiom[] {
+  const seen = new Set<string>();
+  const selected: Idiom[] = [];
+
+  const recentHistory = [...history].reverse();
+  for (const entry of recentHistory) {
+    if (seen.has(entry.idiomId)) continue;
+    const found = getIdiomById(entry.idiomId, catalog);
+    if (found) {
+      seen.add(found.id);
+      selected.push(found);
+    }
+    if (selected.length >= 7) break;
+  }
+
+  for (let offset = 0; selected.length < Math.min(7, catalog.length) && offset < 14; offset++) {
+    const pastDate = new Date(
+      referenceDate.getFullYear(),
+      referenceDate.getMonth(),
+      referenceDate.getDate() - offset,
+    );
+    const candidate = getDailyIdiom(pastDate, catalog);
+    if (!seen.has(candidate.id)) {
+      seen.add(candidate.id);
+      selected.push(candidate);
+    }
+  }
+
+  return selected;
 }
