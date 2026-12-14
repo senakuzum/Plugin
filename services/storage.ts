@@ -4,6 +4,7 @@ import type {
   EntitlementState,
   Idiom,
   LearningHistoryEntry,
+  LearningLanguage,
   QuizStats,
   UserSettings,
 } from '../types/idiom';
@@ -18,9 +19,17 @@ const KEYS = {
   REMOTE_CACHE: 'daily_idiom_remote_cache_v1',
 } as const;
 
+export function detectDefaultLanguage(): LearningLanguage {
+  const navLang =
+    typeof navigator !== 'undefined' && typeof navigator.language === 'string'
+      ? navigator.language.toLowerCase()
+      : 'en';
+  return navLang.startsWith('tr') ? 'tr' : 'en';
+}
+
 export const DEFAULT_SETTINGS: UserSettings = {
   theme: 'light',
-  learningLanguage: 'tr',
+  learningLanguage: detectDefaultLanguage(),
   dailyReminder: false,
 };
 
@@ -82,9 +91,13 @@ export async function loadSettings(): Promise<UserSettings> {
     data.theme === 'light' || data.theme === 'dark' || data.theme === 'system'
       ? data.theme
       : DEFAULT_SETTINGS.theme;
+  const learningLanguage =
+    typeof data.learningLanguage === 'string' && data.learningLanguage.trim()
+      ? data.learningLanguage.trim().toLowerCase()
+      : DEFAULT_SETTINGS.learningLanguage;
   return {
     theme,
-    learningLanguage: 'tr',
+    learningLanguage,
     dailyReminder: Boolean(data.dailyReminder),
   };
 }

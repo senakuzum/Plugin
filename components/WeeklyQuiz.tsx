@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import type { Idiom } from '../types/idiom';
+import { getLocalizedIdiomView } from '../services/daily-idiom';
+import type { Idiom, LearningLanguage } from '../types/idiom';
 
 interface WeeklyQuizProps {
   idioms: Idiom[];
+  language: LearningLanguage;
   daysTracked: number;
   onComplete: (correctCount: number, totalCount: number) => void;
   onBack: () => void;
@@ -12,6 +14,7 @@ const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
 
 export const WeeklyQuiz: React.FC<WeeklyQuizProps> = ({
   idioms,
+  language,
   daysTracked,
   onComplete,
   onBack,
@@ -126,7 +129,7 @@ export const WeeklyQuiz: React.FC<WeeklyQuizProps> = ({
       {answered && (
         <div className="quiz-explanation">
           <strong>{isCorrect ? 'Correct! ' : 'Not quite. '}</strong>
-          {current.quiz.explanation}
+          {getLocalizedIdiomView(current, language).quizExplanation}
         </div>
       )}
 

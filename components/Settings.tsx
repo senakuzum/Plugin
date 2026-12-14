@@ -1,8 +1,12 @@
 import React, { useState } from 'react';
-import type { ThemePreference, UserSettings } from '../types/idiom';
+import type { LearningLanguage, ThemePreference, UserSettings } from '../types/idiom';
 
 interface SettingsProps {
   settings: UserSettings;
+  totalIdioms: number;
+  userEmail: string | null;
+  onRequestSignIn: () => void;
+  onSignOut: () => void;
   onUpdateSettings: (next: UserSettings) => void;
   onResetProgress: () => void;
   onBack: () => void;
@@ -14,8 +18,17 @@ const THEMES: { value: ThemePreference; label: string }[] = [
   { value: 'system', label: 'System' },
 ];
 
+const LANGUAGES: { value: LearningLanguage; label: string }[] = [
+  { value: 'en', label: 'English' },
+  { value: 'tr', label: 'Türkçe' },
+];
+
 export const Settings: React.FC<SettingsProps> = ({
   settings,
+  totalIdioms,
+  userEmail,
+  onRequestSignIn,
+  onSignOut,
   onUpdateSettings,
   onResetProgress,
   onBack,
@@ -32,6 +45,24 @@ export const Settings: React.FC<SettingsProps> = ({
       </div>
 
       <div className="journal-card">
+        <div className="settings-row">
+          <div>
+            <div className="settings-label">Account</div>
+            <div className="settings-desc">
+              {userEmail ? userEmail : 'Sign in to sync Favorites & Quiz progress'}
+            </div>
+          </div>
+          {userEmail ? (
+            <button type="button" className="text-link-btn" onClick={onSignOut}>
+              Sign Out
+            </button>
+          ) : (
+            <button type="button" className="btn-primary-inline" onClick={onRequestSignIn}>
+              Sign In
+            </button>
+          )}
+        </div>
+
         <div className="settings-row">
           <div>
             <div className="settings-label">Theme</div>
@@ -53,10 +84,23 @@ export const Settings: React.FC<SettingsProps> = ({
 
         <div className="settings-row">
           <div>
-            <div className="settings-label">Learning Language</div>
-            <div className="settings-desc">Translations & explanations</div>
+            <div className="settings-label">Explanation Language</div>
+            <div className="settings-desc">Translations & quiz notes</div>
           </div>
-          <span className="level-pill">Turkish</span>
+          <div className="segmented" role="group" aria-label="Explanation Language">
+            {LANGUAGES.map((lang) => (
+              <button
+                key={lang.value}
+                type="button"
+                className={settings.learningLanguage === lang.value ? 'active' : ''}
+                onClick={() =>
+                  onUpdateSettings({ ...settings, learningLanguage: lang.value })
+                }
+              >
+                {lang.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="settings-row">
@@ -111,7 +155,7 @@ export const Settings: React.FC<SettingsProps> = ({
           ABOUT DAILY IDIOM
         </div>
         <p className="idiom-turkish" style={{ borderTop: 'none', paddingTop: 0 }}>
-          Version 0.1.0 • Offline-first English idiom journal with 52 curated expressions.
+          Version 0.1.0 • Synced with Supabase ({totalIdioms} idioms available).
         </p>
       </div>
     </section>

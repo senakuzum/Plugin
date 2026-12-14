@@ -1,8 +1,10 @@
 import React, { useMemo, useState } from 'react';
-import type { Idiom, QuizStats } from '../types/idiom';
+import { getLocalizedIdiomView } from '../services/daily-idiom';
+import type { Idiom, LearningLanguage, QuizStats } from '../types/idiom';
 
 interface QuizProps {
   idiom: Idiom;
+  language: LearningLanguage;
   stats: QuizStats;
   onRecordAnswer: (idiomId: string, isCorrect: boolean) => void;
   onBack: () => void;
@@ -12,12 +14,14 @@ const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
 
 export const Quiz: React.FC<QuizProps> = ({
   idiom,
+  language,
   stats,
   onRecordAnswer,
   onBack,
 }) => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const answered = selectedIndex !== null;
+  const localized = useMemo(() => getLocalizedIdiomView(idiom, language), [idiom, language]);
 
   const isCorrect = useMemo(
     () => selectedIndex !== null && selectedIndex === idiom.quiz.correctIndex,
@@ -67,7 +71,7 @@ export const Quiz: React.FC<QuizProps> = ({
       {answered && (
         <div className="quiz-explanation">
           <strong>{isCorrect ? 'Correct! ' : 'Not quite. '}</strong>
-          {idiom.quiz.explanation}
+          {localized.quizExplanation}
         </div>
       )}
 

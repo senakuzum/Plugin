@@ -1,9 +1,11 @@
 import React, { useMemo, useState } from 'react';
-import type { Idiom } from '../types/idiom';
+import { getLocalizedIdiomView } from '../services/daily-idiom';
+import type { Idiom, LearningLanguage } from '../types/idiom';
 
 interface FavoritesProps {
   idioms: Idiom[];
   favoriteIds: string[];
+  language: LearningLanguage;
   onSelectIdiom: (idiom: Idiom) => void;
   onRemoveFavorite: (id: string) => void;
   onBack: () => void;
@@ -12,6 +14,7 @@ interface FavoritesProps {
 export const Favorites: React.FC<FavoritesProps> = ({
   idioms,
   favoriteIds,
+  language,
   onSelectIdiom,
   onRemoveFavorite,
   onBack,
@@ -23,12 +26,14 @@ export const Favorites: React.FC<FavoritesProps> = ({
     return idioms.filter((item) => {
       if (!favoriteIds.includes(item.id)) return false;
       if (!q) return true;
+      const localized = getLocalizedIdiomView(item, language);
       return (
         item.expression.toLowerCase().includes(q) ||
-        item.turkishMeaning.toLowerCase().includes(q)
+        item.definition.toLowerCase().includes(q) ||
+        (localized.translatedMeaning?.toLowerCase().includes(q) ?? false)
       );
     });
-  }, [idioms, favoriteIds, query]);
+  }, [idioms, favoriteIds, language, query]);
 
   return (
     <section style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -68,7 +73,9 @@ export const Favorites: React.FC<FavoritesProps> = ({
                 }}
               >
                 <div className="fav-item-title">{item.expression}</div>
-                <div className="fav-item-sub">{item.turkishMeaning}</div>
+                <div className="fav-item-sub">
+                  {getLocalizedIdiomView(item, language).translatedMeaning ?? item.definition}
+                </div>
               </div>
               <button
                 type="button"

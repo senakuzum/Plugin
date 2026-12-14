@@ -1,13 +1,21 @@
 import React from 'react';
-import type { Idiom } from '../types/idiom';
+import { getLocalizedIdiomView } from '../services/daily-idiom';
+import type { Idiom, LearningLanguage } from '../types/idiom';
 import { IdiomIllustration } from './IdiomIllustration';
 
 interface IdiomCardProps {
   idiom: Idiom;
   isSwitched: boolean;
+  language: LearningLanguage;
 }
 
-export const IdiomCard: React.FC<IdiomCardProps> = ({ idiom, isSwitched }) => {
+export const IdiomCard: React.FC<IdiomCardProps> = ({
+  idiom,
+  isSwitched,
+  language,
+}) => {
+  const localized = getLocalizedIdiomView(idiom, language);
+
   return (
     <section className="journal-card" aria-label="Daily Idiom Card">
       <div className="card-eyebrow-row">
@@ -27,15 +35,33 @@ export const IdiomCard: React.FC<IdiomCardProps> = ({ idiom, isSwitched }) => {
       <div className="idiom-hero">
         <div className="idiom-text-col">
           <h1 className="idiom-expression">{idiom.expression}</h1>
-          <div className="idiom-ipa">{idiom.pronunciation}</div>
+          {(idiom.pronunciation || idiom.topic || idiom.register) && (
+            <div className="idiom-ipa">
+              {[idiom.pronunciation, idiom.topic, idiom.register]
+                .filter(Boolean)
+                .join(' · ')}
+            </div>
+          )}
         </div>
         <IdiomIllustration illustration={idiom.illustration} />
       </div>
 
       <p className="idiom-definition">{idiom.definition}</p>
-      <p className="idiom-turkish">
-        <strong>TR:</strong> {idiom.turkishMeaning}
-      </p>
+
+      {idiom.similar && (
+        <p
+          className="idiom-turkish"
+          style={{ borderTop: 'none', paddingTop: 0, marginBottom: localized.translatedMeaning ? '6px' : 0 }}
+        >
+          <strong>Similar:</strong> {idiom.similar}
+        </p>
+      )}
+
+      {localized.translatedMeaning && (
+        <p className="idiom-turkish">
+          <strong>{localized.languageTag}:</strong> {localized.translatedMeaning}
+        </p>
+      )}
     </section>
   );
 };

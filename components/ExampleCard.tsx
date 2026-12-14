@@ -1,9 +1,10 @@
 import React from 'react';
+import { getLocalizedIdiomView } from '../services/daily-idiom';
+import type { Idiom, LearningLanguage } from '../types/idiom';
 
 interface ExampleCardProps {
-  expression: string;
-  example: string;
-  exampleTranslation: string;
+  idiom: Idiom;
+  language: LearningLanguage;
 }
 
 function renderHighlightedExample(example: string, expression: string): React.ReactNode {
@@ -26,18 +27,20 @@ function renderHighlightedExample(example: string, expression: string): React.Re
   );
 }
 
-export const ExampleCard: React.FC<ExampleCardProps> = ({
-  expression,
-  example,
-  exampleTranslation,
-}) => {
+export const ExampleCard: React.FC<ExampleCardProps> = ({ idiom, language }) => {
+  const localized = getLocalizedIdiomView(idiom, language);
+
   return (
     <section className="journal-card" aria-label="Example Sentence">
       <div className="card-eyebrow-row" style={{ marginBottom: '6px' }}>
         <span className="eyebrow">IN CONTEXT</span>
       </div>
-      <p className="example-english">“{renderHighlightedExample(example, expression)}”</p>
-      <p className="example-turkish">{exampleTranslation}</p>
+      <p className="example-english">
+        “{renderHighlightedExample(idiom.example, idiom.expression)}”
+      </p>
+      {localized.translatedExample && (
+        <p className="example-turkish">{localized.translatedExample}</p>
+      )}
     </section>
   );
 };

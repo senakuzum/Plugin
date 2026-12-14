@@ -1,7 +1,4 @@
-import idiomsData from '../data/idioms.json';
-import type { Idiom, LearningHistoryEntry } from '../types/idiom';
-
-const idioms = idiomsData as Idiom[];
+import type { Idiom, LearningHistoryEntry, LearningLanguage } from '../types/idiom';
 
 /**
  * Formats a Date into local YYYY-MM-DD so daily rotation respects
@@ -45,37 +42,27 @@ export function getDailyIdiomIndex(
   return (((dayNumber * stride) % totalCount) + totalCount) % totalCount;
 }
 
-export function getAllIdioms(): Idiom[] {
-  return idioms;
-}
-
 export function getDailyIdiom(
   date: Date = new Date(),
-  catalog: Idiom[] = idioms,
-): Idiom {
+  catalog: Idiom[] = [],
+): Idiom | undefined {
+  if (catalog.length === 0) return undefined;
   const index = getDailyIdiomIndex(catalog.length, date);
-  const selected = catalog[index];
-  if (!selected) {
-    throw new Error('Idiom dataset is empty.');
-  }
-  return selected;
+  return catalog[index];
 }
 
 export function getIdiomByIndex(
   index: number,
-  catalog: Idiom[] = idioms,
-): Idiom {
+  catalog: Idiom[] = [],
+): Idiom | undefined {
+  if (catalog.length === 0) return undefined;
   const safeIndex = ((index % catalog.length) + catalog.length) % catalog.length;
-  const selected = catalog[safeIndex];
-  if (!selected) {
-    throw new Error('Idiom dataset is empty.');
-  }
-  return selected;
+  return catalog[safeIndex];
 }
 
 export function getIdiomById(
   id: string,
-  catalog: Idiom[] = idioms,
+  catalog: Idiom[] = [],
 ): Idiom | undefined {
   return catalog.find((item) => item.id === id);
 }
@@ -85,8 +72,9 @@ export function getIdiomById(
  */
 export function getNextSwitchIdiom(
   currentId: string,
-  catalog: Idiom[] = idioms,
-): Idiom {
+  catalog: Idiom[] = [],
+): Idiom | undefined {
+  if (catalog.length === 0) return undefined;
   const currentIdx = catalog.findIndex((item) => item.id === currentId);
   const nextIdx = currentIdx >= 0 ? (currentIdx + 1) % catalog.length : 0;
   return getIdiomByIndex(nextIdx, catalog);
@@ -98,9 +86,10 @@ export function getNextSwitchIdiom(
  */
 export function getWeeklyQuizIdioms(
   history: LearningHistoryEntry[],
-  catalog: Idiom[] = idioms,
+  catalog: Idiom[] = [],
   referenceDate: Date = new Date(),
 ): Idiom[] {
+  if (catalog.length === 0) return [];
   const seen = new Set<string>();
   const selected: Idiom[] = [];
 
@@ -122,11 +111,38 @@ export function getWeeklyQuizIdioms(
       referenceDate.getDate() - offset,
     );
     const candidate = getDailyIdiom(pastDate, catalog);
-    if (!seen.has(candidate.id)) {
+    if (candidate && !seen.has(candidate.id)) {
       seen.add(candidate.id);
       selected.push(candidate);
     }
   }
 
   return selected;
+}
+
+export interface LocalizedIdiomView {
+  translatedMeaning?: string;
+  translatedExample?: string;
+  quizExplanation: string;
+  languageTag: string;
+}
+
+/**
+ * Resolves localized explanations and translations for the user's selected language,
+ * falling back cleanly to English when a language pack is not present on the idiom.
+ */
+export function getLocalizedIdiomView(
+  idiom: Idiom,
+  language: LearningLanguage,
+): LocalizedIdiomView {
+  const normalizedLang = language.toLowerCase().trim();
+  const translation =
+    normalizedLang !== 'en' ? idiom.translations?.[normalizedLang] : undefined;
+
+  return {
+    translatedMeaning: translation?.meaning,
+    translatedExample: translation?.example,
+    quizExplanation: translation?.explanation || idiom.quiz.explanation,
+    languageTag: normalizedLang.toUpperCase(),
+  };
 }
